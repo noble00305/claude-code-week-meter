@@ -1,0 +1,19 @@
+{
+  "name": "week-meter",
+  "version": "0.1.0",
+  "description": "See what is using up your Claude Code weekly limit and when you will hit it. Reads local files only.",
+  "author": {
+    "name": "firsthandlog",
+    "url": "https://firsthandlog.com/claude-code-weekly-limit-hit/"
+  },
+  "homepage": "https://github.com/noble00305/claude-code-week-meter",
+  "repository": "https://github.com/noble00305/claude-code-week-meter",
+  "license": "MIT",
+  "keywords": [
+    "usage",
+    "limits",
+    "statusline",
+    "tokens"
+  ],
+  "icon": "./.claude-plugin/icon.png"
+}

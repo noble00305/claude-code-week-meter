@@ -1,0 +1,15 @@
+{
+  "name": "claude-code-week-meter",
+  "description": "One plugin: see what is using up your Claude Code weekly limit and when you will hit it, from your own local files.",
+  "owner": {
+    "name": "firsthandlog",
+    "url": "https://firsthandlog.com/"
+  },
+  "plugins": [
+    {
+      "name": "week-meter",
+      "source": "./",
+      "description": "Weekly limit totals, meter log and pace check from your own local files."
+    }
+  ]
+}

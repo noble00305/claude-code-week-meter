@@ -8,7 +8,30 @@ Three small Python scripts for one question: **what is using up my Claude Code w
 | `usage_log.py` | A status-line command. Claude Code passes it the same weekly meter you see in Settings > Usage (`rate_limits.seven_day`); it appends each reading to `~/.claude/usage_log.csv` and shows `week 42%`. |
 | `week_pace.py` | Reads that log and says when the meter reaches 100% at two paces: the week so far, and the last 24 hours. |
 
-## Setup
+## Install as a Claude Code plugin
+
+In Claude Code 2.1.275 or later:
+
+```
+/plugin install week-meter --marketplace noble00305/claude-code-week-meter
+```
+
+Or from a terminal:
+
+```
+claude plugin marketplace add noble00305/claude-code-week-meter
+claude plugin install week-meter@claude-code-week-meter
+```
+
+Then:
+
+| Command | What it does |
+|---|---|
+| `/week-meter:week` | Runs `claude_week.py` and explains what stands out |
+| `/week-meter:week-meter-setup` | Copies the logger to `~/.claude/usage_log.py` and sets it as your status line (asks first if you already have one) |
+| `/week-meter:week-pace` | Runs `week_pace.py` on your log |
+
+## Setup without the plugin
 
 1. Copy `usage_log.py` to `~/.claude/usage_log.py`.
 2. In `~/.claude/settings.json`: `{"statusLine": {"type": "command", "command": "python3 ~/.claude/usage_log.py"}}`
