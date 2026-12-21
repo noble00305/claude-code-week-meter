@@ -1,6 +1,6 @@
 # Claude Code week meter
 
-Three small Python scripts for one question: **what is using up my Claude Code weekly limit, and when will I hit it?** They read files Claude Code already writes on your own machine. Nothing is sent anywhere. No install, standard library only.
+Three small Python scripts for one question: **what is using up my Claude Code weekly limit, and when will I hit it?** They read files Claude Code already writes on your own machine. Nothing is sent anywhere unless you turn on sharing (below). Standard library only.
 
 | Script | What it does |
 |---|---|
@@ -46,6 +46,10 @@ pace over the last 24 h: lasts until the reset (Sun 11:00)
 ```
 
 We actually hit the limit on Saturday, almost a day earlier than either line said: our heaviest day came late in the week. A straight-line pace is a rough guide, not a forecast you can plan around. That is why the script prints both paces and that warning.
+
+## Sharing your meter (optional, off by default)
+
+We are building a public weekly index of how fast the limit runs out across plans, so nobody has to guess whether limits changed. If you want to add your meter, create `~/.claude/week_meter_share` with your plan on the first line (`pro`, `max5`, `max20` or `ultra`); `/week-meter:week-meter-setup` asks you. Then, at most once an hour, `usage_log.py` sends exactly three values: percent used, reset time and that plan. No identifier, no project names, no tokens. The collector stores those three values plus the hour it arrived, and not your IP address; its code is in [`collector/`](collector/). Totals so far: [`/v1/summary`](https://week-meter-collect.noble00305.workers.dev/v1/summary). Delete the file to stop.
 
 ## What we measured with these
 

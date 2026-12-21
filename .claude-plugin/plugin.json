@@ -1,6 +1,6 @@
 {
   "name": "week-meter",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "See what is using up your Claude Code weekly limit and when you will hit it. Reads local files only.",
   "author": {
     "name": "firsthandlog",
